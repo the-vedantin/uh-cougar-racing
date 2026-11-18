@@ -222,6 +222,32 @@
     display: block;
   }
 
+  .crp-sponsor-tier {
+    margin: 30px 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .crp-sponsor-tier:first-of-type {
+    margin-top: 20px;
+  }
+
+  .crp-sponsor--dark {
+    background: #121212;
+  }
+
+  .crp-sponsor-wordmark {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #161616;
+    text-align: center;
+  }
+
   .crp-contact-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

@@ -463,6 +463,36 @@ body { --wix-ads-height: 0px !important; }
   max-height: 138px;
   object-fit: contain;
 }
+#codex-sponsors-static .codex-sponsor-tier {
+  max-width: 980px;
+  margin: 44px auto 16px;
+  font: 700 12px/1.2 helvetica-w01-roman, helvetica, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fffffe;
+  opacity: 0.7;
+}
+#codex-sponsors-static .codex-sponsor-tier:first-of-type {
+  margin-top: 6px;
+}
+#codex-sponsors-static .codex-sponsor-tile--dark {
+  background: #121212;
+}
+#codex-sponsors-static .codex-sponsor-wordmark {
+  font: 700 20px/1.3 helvetica-w01-roman, helvetica, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #161616;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  #codex-sponsors-static .codex-sponsor-tier {
+    margin: 30px auto 12px;
+  }
+  #codex-sponsors-static .codex-sponsor-wordmark {
+    font-size: 16px;
+  }
+}
 @media (max-width: 900px) {
   #codex-sponsors-static .codex-sponsors-grid {
     grid-template-columns: 1fr;
@@ -944,24 +974,46 @@ body { --wix-ads-height: 0px !important; }
 <script id="codex-static-sponsors-script">
 (() => {
   const packetUrl = 'media/sponsorship-packet-2026-2027.pdf';
-  const sponsors = [
-    ['CTG', 'media/sponsor-ctg.png'],
-    ['Kratz Coffee', 'media/sponsor-kratz-coffee.png'],
-    ['Fluor', 'media/sponsor-fluor.png'],
-    ['Gene Haas Foundation', 'media/sponsor-gene-haas-foundation.png'],
-    ['Houston Powder Coaters / Makers Development Group', 'media/sponsor-houston-powder-coaters.png'],
-    ['GoEngineer', 'media/sponsor-goengineer.png'],
-    ['AmeriTex Machine and Fabrication', 'media/sponsor-ameritex.png'],
-    ['Baker Hughes', 'media/sponsor-baker-hughes.png'],
-    ['MSR Houston Motor Speedway Resort', 'media/sponsor-msr-houston.png?v=msr-logo-2'],
-    ['Salcedo Engineering, L.L.C.', 'media/sponsor-salcedo-engineering.png'],
-    ['Bend-It', 'media/sponsor-bend-it.png'],
-    ['Rush Auto Works', 'media/sponsor-rush-auto-works.png'],
-    ['Blue Ox', 'media/sponsor-blue-ox.png'],
-    ['Katy Hydraulics', 'media/sponsor-katy-hydraulics.png'],
-    ['Ironrod Steel Co.', 'media/sponsor-ironrod-steel.png'],
-    ['GK Engineers', 'media/sponsor-gk-engineers.png'],
-    ['Kenesto', 'media/sponsor-kenesto.png']
+  const sponsorTiers = [
+    ["Platinum Sponsors", [
+      ["Katz Coffee", "media/sponsor-kratz-coffee.png"],
+      ["Impact", ""],
+      ["Knuth", ""],
+      ["Erdos Miller", ""]
+    ]],
+    ["Gold Sponsors", [
+      ["CTG", "media/sponsor-ctg.png"],
+      ["RNR Produce", ""],
+      ["Paul Watts", ""]
+    ]],
+    ["Silver Sponsors", [
+      ["AmeriTex Machine and Fabrication", "media/sponsor-ameritex.png"],
+      ["Bend-It", "media/sponsor-bend-it.png"],
+      ["Fluor", "media/sponsor-fluor.png"],
+      ["GenPlastic", ""],
+      ["GoEngineer", "media/sponsor-goengineer.png"],
+      ["SKF", ""]
+    ]],
+    ["Bronze Sponsors", [
+      ["Advance Automotive", ""],
+      ["Blue Ox", "media/sponsor-blue-ox.png"],
+      ["Dealer Association", ""],
+      ["Katy Hydraulics", "media/sponsor-katy-hydraulics.png"],
+      ["Mustang", ""],
+      ["Sudz", ""],
+      ["White Goodman Financial", "media/sponsor-white-goodman-financial.svg"],
+      ["GK Engineers", "media/sponsor-gk-engineers.png"]
+    ]],
+    ["Additional Supporters", [
+      ["Kenesto", "media/sponsor-kenesto.png"],
+      ["Baker Hughes", "media/sponsor-baker-hughes.png"],
+      ["Gene Haas Foundation", "media/sponsor-gene-haas-foundation.png"],
+      ["Houston Powder Coaters / Makers Development Group", "media/sponsor-houston-powder-coaters.png"],
+      ["Ironrod Steel Co.", "media/sponsor-ironrod-steel.png"],
+      ["MSR Houston Motor Speedway Resort", "media/sponsor-msr-houston.png?v=msr-logo-2"],
+      ["Rush Auto Works", "media/sponsor-rush-auto-works.png"],
+      ["Salcedo Engineering, L.L.C.", "media/sponsor-salcedo-engineering.png"]
+    ]]
   ];
 
   const renderPacket = () => {
@@ -994,12 +1046,20 @@ body { --wix-ads-height: 0px !important; }
     section.id = 'codex-sponsors-static';
     section.setAttribute('aria-label', 'Sponsor logos');
 
-    const grid = document.createElement('div');
-    grid.className = 'codex-sponsors-grid';
-
-    sponsors.forEach(([name, src]) => {
+    const buildTile = (name, src) => {
       const tile = document.createElement('div');
       tile.className = 'codex-sponsor-tile';
+
+      if (!src) {
+        tile.classList.add('codex-sponsor-tile--wordmark');
+        const label = document.createElement('span');
+        label.className = 'codex-sponsor-wordmark';
+        label.textContent = name;
+        tile.appendChild(label);
+        return tile;
+      }
+
+      if (/\.svg$/i.test(src)) tile.classList.add('codex-sponsor-tile--dark');
 
       const image = document.createElement('img');
       image.src = src;
@@ -1008,10 +1068,21 @@ body { --wix-ads-height: 0px !important; }
       image.decoding = 'async';
 
       tile.appendChild(image);
-      grid.appendChild(tile);
+      return tile;
+    };
+
+    sponsorTiers.forEach(([label, entries]) => {
+      const tierHeading = document.createElement('h3');
+      tierHeading.className = 'codex-sponsor-tier';
+      tierHeading.textContent = label;
+      section.appendChild(tierHeading);
+
+      const grid = document.createElement('div');
+      grid.className = 'codex-sponsors-grid';
+      entries.forEach(([name, src]) => grid.appendChild(buildTile(name, src)));
+      section.appendChild(grid);
     });
 
-    section.appendChild(grid);
     headingSection.insertAdjacentElement('afterend', section);
     return true;
   };

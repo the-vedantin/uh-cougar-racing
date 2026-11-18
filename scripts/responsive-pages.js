@@ -15,24 +15,46 @@
     ['Join Us', 'https://checkout.square.site/merchant/6JR8Q2ZJ112HV/checkout/JTEPKQCKJ5I5P442GVGLZPKZ']
   ];
 
-  var sponsorLogos = [
-    ['CTG', 'media/sponsor-ctg.png'],
-    ['Kratz Coffee', 'media/sponsor-kratz-coffee.png'],
-    ['Fluor', 'media/sponsor-fluor.png'],
-    ['Gene Haas Foundation', 'media/sponsor-gene-haas-foundation.png'],
-    ['Houston Powder Coaters / Makers Development Group', 'media/sponsor-houston-powder-coaters.png'],
-    ['GoEngineer', 'media/sponsor-goengineer.png'],
-    ['AmeriTex Machine and Fabrication', 'media/sponsor-ameritex.png'],
-    ['Baker Hughes', 'media/sponsor-baker-hughes.png'],
-    ['MSR Houston Motor Speedway Resort', 'media/sponsor-msr-houston.png?v=msr-logo-2'],
-    ['Salcedo Engineering, L.L.C.', 'media/sponsor-salcedo-engineering.png'],
-    ['Bend-It', 'media/sponsor-bend-it.png'],
-    ['Rush Auto Works', 'media/sponsor-rush-auto-works.png'],
-    ['Blue Ox', 'media/sponsor-blue-ox.png'],
-    ['Katy Hydraulics', 'media/sponsor-katy-hydraulics.png'],
-    ['Ironrod Steel Co.', 'media/sponsor-ironrod-steel.png'],
-    ['GK Engineers', 'media/sponsor-gk-engineers.png'],
-    ['Kenesto', 'media/sponsor-kenesto.png']
+  var sponsorTiers = [
+    ["Platinum Sponsors", [
+      ["Katz Coffee", "media/sponsor-kratz-coffee.png"],
+      ["Impact", ""],
+      ["Knuth", ""],
+      ["Erdos Miller", ""]
+    ]],
+    ["Gold Sponsors", [
+      ["CTG", "media/sponsor-ctg.png"],
+      ["RNR Produce", ""],
+      ["Paul Watts", ""]
+    ]],
+    ["Silver Sponsors", [
+      ["AmeriTex Machine and Fabrication", "media/sponsor-ameritex.png"],
+      ["Bend-It", "media/sponsor-bend-it.png"],
+      ["Fluor", "media/sponsor-fluor.png"],
+      ["GenPlastic", ""],
+      ["GoEngineer", "media/sponsor-goengineer.png"],
+      ["SKF", ""]
+    ]],
+    ["Bronze Sponsors", [
+      ["Advance Automotive", ""],
+      ["Blue Ox", "media/sponsor-blue-ox.png"],
+      ["Dealer Association", ""],
+      ["Katy Hydraulics", "media/sponsor-katy-hydraulics.png"],
+      ["Mustang", ""],
+      ["Sudz", ""],
+      ["White Goodman Financial", "media/sponsor-white-goodman-financial.svg"],
+      ["GK Engineers", "media/sponsor-gk-engineers.png"]
+    ]],
+    ["Additional Supporters", [
+      ["Kenesto", "media/sponsor-kenesto.png"],
+      ["Baker Hughes", "media/sponsor-baker-hughes.png"],
+      ["Gene Haas Foundation", "media/sponsor-gene-haas-foundation.png"],
+      ["Houston Powder Coaters / Makers Development Group", "media/sponsor-houston-powder-coaters.png"],
+      ["Ironrod Steel Co.", "media/sponsor-ironrod-steel.png"],
+      ["MSR Houston Motor Speedway Resort", "media/sponsor-msr-houston.png?v=msr-logo-2"],
+      ["Rush Auto Works", "media/sponsor-rush-auto-works.png"],
+      ["Salcedo Engineering, L.L.C.", "media/sponsor-salcedo-engineering.png"]
+    ]]
   ];
 
   var subteams = [
@@ -136,8 +158,17 @@
   }
 
   function sponsorsPage() {
-    var logos = sponsorLogos.map(function (logo) {
-      return '<div class="crp-sponsor"><img src="' + esc(logo[1]) + '" alt="' + esc(logo[0]) + '"></div>';
+    var tiers = sponsorTiers.map(function (tier) {
+      var tiles = tier[1].map(function (entry) {
+        var name = esc(entry[0]);
+        var src = entry[1];
+        if (!src) {
+          return '<div class="crp-sponsor crp-sponsor--wordmark"><span class="crp-sponsor-wordmark">' + name + '</span></div>';
+        }
+        var dark = /\.svg$/i.test(src) ? ' crp-sponsor--dark' : '';
+        return '<div class="crp-sponsor' + dark + '"><img src="' + esc(src) + '" alt="' + name + '"></div>';
+      }).join('');
+      return '<h3 class="crp-sponsor-tier">' + esc(tier[0]) + '</h3><div class="crp-sponsor-grid">' + tiles + '</div>';
     }).join('');
     return [
       '<section class="crp-section crp-sponsors-section"><div class="crp-shell">',
@@ -145,7 +176,7 @@
       '  <p>If you are interested in sponsoring us, please refer to our sponsorship packet below and <a class="crp-link" href="index.html#contact">contact us here.</a></p>',
       '  <p class="crp-packet-wrap"><a class="crp-packet-link" href="' + esc(SPONSOR_PACKET_URL) + '" target="_blank" rel="noreferrer noopener">Download Sponsorship Packet</a></p>',
       '  <h2 class="crp-sponsor-heading">Thank You To Our Sponsors</h2>',
-      '  <div class="crp-sponsor-grid">' + logos + '</div>',
+      tiers,
       '</div></section>'
     ].join('');
   }
