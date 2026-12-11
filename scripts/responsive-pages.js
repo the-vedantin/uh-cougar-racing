@@ -18,6 +18,8 @@
   var sponsorTiers = [
     ["Platinum Sponsors", [
       ["Katz Coffee", "media/sponsor-kratz-coffee.png"],
+
+      ["AmeriTex Machine and Fabrication", "media/sponsor-ameritex.png"],
       ["Impact", ""],
       ["Knuth", ""],
       ["Erdos Miller", ""]
@@ -28,7 +30,6 @@
       ["Paul Watts", ""]
     ]],
     ["Silver Sponsors", [
-      ["AmeriTex Machine and Fabrication", "media/sponsor-ameritex.png"],
       ["Bend-It", "media/sponsor-bend-it.png"],
       ["Fluor", "media/sponsor-fluor.png"],
       ["GenPlastic", ""],
